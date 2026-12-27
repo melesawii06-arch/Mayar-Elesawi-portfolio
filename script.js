@@ -124,4 +124,34 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { threshold: 0.15 });
 
     observer.observe(document.getElementById('about'));
-});
+});const wrapper = document.getElementById('work-bookshelf');
+const track = document.getElementById('shelfTrack');
+const books = Array.from(track.querySelectorAll('.book'));
+
+function updateBookshelf() {
+    const rect = wrapper.getBoundingClientRect();
+    const maxScroll = wrapper.offsetHeight - window.innerHeight;
+    const progress = Math.min(Math.max(-rect.top / maxScroll, 0), 1);
+    
+    // تحريك شريط الأرفف أفقياً بناءً على النزول
+    const trackWidth = track.scrollWidth - window.innerWidth;
+    track.style.transform = `translate3d(${-progress * trackWidth}px, 0, 0)`;
+
+    // تأثير الدوران ثلاثي الأبعاد للكتب
+    const centerX = window.innerWidth / 2;
+    books.forEach((book) => {
+        const bRect = book.getBoundingClientRect();
+        const bookCenter = bRect.left + bRect.width / 2;
+        const dist = (bookCenter - centerX) / (window.innerWidth * 0.5);
+        
+        const clamped = Math.max(-1.5, Math.min(1.5, dist));
+        const rotateY = clamped * -25;
+        const translateZ = (1 - Math.abs(clamped) * 0.5) * 80;
+        
+        book.style.transform = `translateZ(${translateZ}px) rotateY(${rotateY}deg)`;
+    });
+}
+
+window.addEventListener('scroll', () => requestAnimationFrame(updateBookshelf), { passive: true });
+window.addEventListener('resize', updateBookshelf);
+updateBookshelf();
