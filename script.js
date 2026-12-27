@@ -1,17 +1,16 @@
-const visualContainer = document.querySelector('.visual-container');
-const layers = document.querySelectorAll('.layer-drawing, .layer-statue');
+const hero = document.getElementById("hero");
+if (hero) {
+    hero.addEventListener("mousemove", (e) => {
+        const rect = hero.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
 
-visualContainer.addEventListener('mousemove', (e) => {
-    const rect = visualContainer.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+        hero.style.setProperty("--mx", `${x}px`);
+        hero.style.setProperty("--my", `${y}px`);
+        hero.style.setProperty("--spotlight-opacity", "1");
+    });
 
-    visualContainer.style.setProperty('--mouse-x', `${x}px`);
-    visualContainer.style.setProperty('--mouse-y', `${y}px`);
-});
-
-// إطفاء الضوء عند خروج الماوس
-visualContainer.addEventListener('mouseleave', () => {
-    visualContainer.style.setProperty('--mouse-x', '-500px');
-    visualContainer.style.setProperty('--mouse-y', '-500px');
-});
+    hero.addEventListener("mouseleave", () => {
+        hero.style.setProperty("--spotlight-opacity", "0");
+    });
+}
