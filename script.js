@@ -124,34 +124,45 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { threshold: 0.15 });
 
     observer.observe(document.getElementById('about'));
-});const wrapper = document.getElementById('work-bookshelf');
-const track = document.getElementById('shelfTrack');
-const books = Array.from(track.querySelectorAll('.book'));
+});// التفاعل مع السكرول لتحريك الرفوف
+const wrapper = document.querySelector('.work-stage--shelf-wrapper');
+const track = document.getElementById('track');
 
-function updateBookshelf() {
+window.addEventListener('scroll', () => {
     const rect = wrapper.getBoundingClientRect();
-    const maxScroll = wrapper.offsetHeight - window.innerHeight;
-    const progress = Math.min(Math.max(-rect.top / maxScroll, 0), 1);
+    const progress = -rect.top / (wrapper.offsetHeight - window.innerHeight);
+    const clamped = Math.max(0, Math.min(1, progress));
     
-    // تحريك شريط الأرفف أفقياً بناءً على النزول
-    const trackWidth = track.scrollWidth - window.innerWidth;
-    track.style.transform = `translate3d(${-progress * trackWidth}px, 0, 0)`;
+    const maxScroll = track.scrollWidth - window.innerWidth;
+    track.style.transform = `translateX(${-clamped * maxScroll}px)`;
+});
 
-    // تأثير الدوران ثلاثي الأبعاد للكتب
-    const centerX = window.innerWidth / 2;
-    books.forEach((book) => {
-        const bRect = book.getBoundingClientRect();
-        const bookCenter = bRect.left + bRect.width / 2;
-        const dist = (bookCenter - centerX) / (window.innerWidth * 0.5);
-        
-        const clamped = Math.max(-1.5, Math.min(1.5, dist));
-        const rotateY = clamped * -25;
-        const translateZ = (1 - Math.abs(clamped) * 0.5) * 80;
-        
-        book.style.transform = `translateZ(${translateZ}px) rotateY(${rotateY}deg)`;
-    });
+// فتح المشروع عند الضغط
+function openProject(title, source, type) {
+    document.getElementById('modalTitle').innerText = title;
+    const body = document.getElementById('modalBody');
+    body.innerHTML = ''; 
+    
+    if (type === 'image') {
+        const img = document.createElement('img');
+        img.src = source;
+        img.style.maxWidth = '100% ';
+        body.appendChild(img);
+    } else if (type === 'video') {
+        const vid = document.createElement('video');
+        vid.src = source;
+        vid.controls = true;
+        vid.autoplay = true;
+        vid.style.maxWidth = '100%';
+        body.appendChild(vid);
+    }
+    
+    document.getElementById('projectModal').classList.add('active');
 }
 
-window.addEventListener('scroll', () => requestAnimationFrame(updateBookshelf), { passive: true });
-window.addEventListener('resize', updateBookshelf);
-updateBookshelf();
+// إغلاق العرض
+function closeProject() {
+    document.getElementById('projectModal').classList.remove('active');
+    const activeVideo = document.querySelector('#modalBody video');
+    if (activeVideo) activeVideo.pause();
+}

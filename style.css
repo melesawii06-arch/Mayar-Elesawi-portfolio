@@ -327,39 +327,48 @@ body {
     .hero-visuals, .hero-content {
         width: 100%;
     }
-}/* المرحلة الأولى: اللوحة الجانبية */
+}:root {
+    --bg-plum: #5c1d24;
+    --cream: #f7f3ee;
+    --text-dark: #2a2a2a;
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+}
+
 .work-stage--intro {
     min-height: 100vh;
     display: flex;
     align-items: center;
     padding: 0 6vw;
     background-color: var(--bg-plum);
+    color: var(--cream);
 }
 
 .work-panel {
-    max-width: 380px;
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
+    max-width: 400px;
 }
 
 .work-panel h2 {
-    font-size: 2rem;
-    color: var(--cream);
-}
-
-.work-panel p {
-    color: #E6D5D1;
-    line-height: 1.6;
+    font-size: 3rem;
+    margin-bottom: 1rem;
 }
 
 .btn-view-all {
-    align-self: flex-start;
-    padding: 0.85rem 1.6rem;
-    border: 1px solid var(--cream);
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 1rem 2rem;
+    border: 2px solid var(--cream);
     color: var(--cream);
     text-decoration: none;
     border-radius: 50px;
+    font-weight: bold;
     transition: all 0.3s ease;
 }
 
@@ -368,11 +377,9 @@ body {
     color: var(--bg-plum);
 }
 
-/* المرحلة الثانية: الرفوف التفاعلية */
 .work-stage--shelf-wrapper {
     height: 400vh;
     position: relative;
-    background-color: var(--cream);
 }
 
 .shelf-sticky {
@@ -384,31 +391,44 @@ body {
     overflow: hidden;
 }
 
-.shelf-viewport {
-    width: 100%;
-    perspective: 1400px;
-}
-
 .shelf-track {
     display: flex;
-    gap: 3rem;
-    padding: 0 15vw;
-    transform-style: preserve-3d;
+    gap: 4rem;
+    padding: 0 20vw;
     will-change: transform;
 }
 
 .book {
-    flex: 0 0 250px;
-    aspect-ratio: 3 / 4;
-    border-radius: 8px;
-    overflow: hidden;
+    width: 240px;
+    height: 340px;
     position: relative;
+    cursor: pointer;
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
     transform-style: preserve-3d;
-    box-shadow: -10px 15px 30px rgba(0, 0, 0, 0.2);
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.book img {
+.book:hover {
+    transform: translateY(-20px) scale(1.05);
+}
+
+.book::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #d4cfc7;
+    border-radius: 8px;
+    box-shadow: 10px 15px 30px rgba(0,0,0,0.15);
+}
+
+.book-cover {
+    position: absolute;
+    inset: 6px;
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: #333;
+}
+
+.book-cover img, .book-cover video {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -417,12 +437,49 @@ body {
 
 .book-title {
     position: absolute;
-    bottom: 0;
+    bottom: -30px;
     left: 0;
     right: 0;
-    padding: 1rem;
-    font-size: 0.85rem;
-    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
-    color: #fff;
     text-align: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+}
+
+.modal.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    max-width: 80vw;
+    max-height: 80vh;
+    overflow: auto;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    border: none;
+    background: none;
 }
