@@ -93,4 +93,148 @@ document.addEventListener("DOMContentLoaded", () => {
             initParticles();
         }
     });
+});document.addEventListener("DOMContentLoaded", () => {
+    
+    const canvas = document.getElementById('egyptCanvas');
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    
+    let animationFrameId;
+    let isAnimated = false;
+
+    const egyptCoordinates = [
+        {x: 0.50, y: 0.12}, // Delta
+        {x: 0.38, y: 0.22}, // North West Coast
+        {x: 0.22, y: 0.40}, // Far West
+        {x: 0.25, y: 0.60}, // Western Desert
+        {x: 0.35, y: 0.80}, // South West Border
+        {x: 0.50, y: 0.85}, // Aswan / Southern Border
+        {x: 0.62, y: 0.75}, // Lower Red Sea
+        {x: 0.75, y: 0.55}, // Red Sea Coast
+        {x: 0.60, y: 0.35}, // Suez & Aqaba Gulfs
+
+        {x: 0.55, y: 0.15} // Sinai
+        {x: 0.55, y: 0.15}  // Sinai
+    ];
+
+    // مسار نهر النيل والدلتا
+    const nileCoordinates = [
+        {x: 0.50, y: 0.12},
+        {x: 0.50, y: 0.25},
+        {x: 0.51, y: 0.40},
+        {x: 0.53, y: 0.55},
+        {x: 0.52, y: 0.70},
+        {x: 0.50, y: 0.85}
+    ];
+
+    // إعداد حجم الكانفاس
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // كلاس الصوت (Web Audio API) لنغمة هادئة ومحيطية عند اكتمال الخريطة
+    let audioCtx = null;
+    function playChimeSound() {
+        try {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const notes = [523.25, 659.25, 783.99, 1046.50]; // نغمات متناغمة (C5, E5, G5, C6)
+            notes.forEach((freq, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + i * 0.15);
+
+                gain.gain.setValueAtTime(0, audioCtx.currentTime + i * 0.15);
+                gain.gain.linearRampToValueAtTime(0.08, audioCtx.currentTime + i * 0.15 + 0.05);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.15 + 1.2);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(audioCtx.currentTime + i * 0.15);
+                osc.stop(audioCtx.currentTime + i * 0.15 + 1.3);
+            });
+        } catch (e) {
+            console.log("Audio play prevented by browser policy until user interaction.");
+        }
+    }
+
+    // توليد النقاط (Particles) على امتداد حدود مصر ونهر النيل
+    function createParticles() {
+        particles = [];
+        const addLineParticles = (coords, countPerSegment, color) => {
+            for (let i = 0; i < coords.length - 1; i++) {
+                const start = coords[i];
+                const end = coords[i + 1];
+                for (let j = 0; j < countPerSegment; j++) {
+                    const t = j / countPerSegment;
+                    const targetX = (start.x + (end.x - start.x) * t) * canvas.width;
+                    const targetY = (start.y + (end.y - start.y) * t) * canvas.height;
+                    particles.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        targetX: targetX,
+                        targetY: targetY,
+                        color: color,
+                        size: Math.random() * 2 + 1.5,
+                        speed: 0.03 + Math.random() * 0.04
+                    });
+                }
+            }
+        };
+
+        // حدود مصر
+        addLineParticles([...egyptCoordinates, egyptCoordinates[0]], 18, '#2b2b2b');
+        // مسار النيل
+        addLineParticles(nileCoordinates, 15, '#1d4ed8');
+    }
+
+    createParticles();
+
+    // تحريك النقاط نحو شكل الخريطة
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        let allSettled = true;
+        particles.forEach(p => {
+            const dx = p.targetX - p.x;
+            const dy = p.targetY - p.y;
+            p.x += dx * p.speed;
+            p.y += dy * p.speed;
+
+            if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
+                allSettled = false;
+            }
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fillStyle = p.color;
+            ctx.fill();
+        });
+
+        animationFrameId = requestAnimationFrame(animate);
+    }
+
+    // تشغيل الأنيميشن والصوت عند التمرير (Scroll) أو أول نقرة
+    function triggerAnimation() {
+        if (!isAnimated) {
+            isAnimated = true;
+            playChimeSound();
+            animate();
+        }
+    }
+
+    window.addEventListener('scroll', triggerAnimation, { once: true });
+    window.addEventListener('click', triggerAnimation, { once: true });
 });
