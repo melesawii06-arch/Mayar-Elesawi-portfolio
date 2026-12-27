@@ -1,9 +1,4 @@
-const spotlight = document.querySelector('.spotlight');
-
-window.addEventListener('mousemove', (e) => {
-    spotlight.style.left = `${e.clientX}px`;
-    spotlight.style.top = `${e.clientY}px`;
-});window.addEventListener("scroll", () => {
+window.addEventListener("scroll", () => {
   const y = window.scrollY;
   const statue = document.querySelector(".statue-img");
   const drawing = document.querySelector(".statue-drawing-img");
@@ -16,14 +11,14 @@ window.addEventListener('mousemove', (e) => {
     drawing.style.transform = `translateX(15%) translateY(${y * 0.1}px)`;
   }
   if (heroName) {
-    // يجعل الاسم يتلاشى تدريجياً أثناء التمرير للأعلى
     heroName.style.opacity = Math.max(0, 1 - y / 400);
   }
 });
 
 // Cursor Spotlight Effect
 const hero = document.querySelector(".hero");
-if (hero) {
+const spotlight = document.querySelector(".hero-spotlight");
+if (hero && spotlight) {
   hero.addEventListener("mousemove", (e) => {
     const rect = hero.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width) * 100;
