@@ -287,4 +287,29 @@ body {
     max-height: 600px !important;
     z-index: 2 !important;
     opacity: 1 !important;
+}.statuedrawing {
+    position: absolute !important;
+    right: 20% !important;
+    bottom: 0 !important;
+    width: auto !important;
+    height: 85% !important;
+    max-height: 600px !important;
+    object-fit: contain !important;
+    z-index: 1 !important;
+    opacity: 0.7 !important;
+    pointer-events: none !important;
+}
+
+.statuemain {
+    position: absolute !important;
+    left: 15% !important;
+    bottom: 0 !important;
+    width: auto !important;
+    height: 90% !important;
+    max-height: 650px !important;
+    object-fit: contain !important;
+    z-index: 2 !important;
+    opacity: 1 !important;
+    pointer-events: none !important;
+    filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.5)) !important;
 }
