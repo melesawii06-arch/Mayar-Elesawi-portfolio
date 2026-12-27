@@ -8,6 +8,7 @@
 </head>
 <body>
 
+    <!-- القائمة العلوية -->
     <header class="navbar">
         <nav aria-label="Primary navigation">
             <a href="#hero">HOME</a>
@@ -17,157 +18,54 @@
         </nav>
     </header>
 
+    <!-- قسم الهيرو (Desktop Layer) -->
     <section id="hero" class="hero">
-        <!-- Cursor Spotlight Overlay -->
         <div class="spotlight" aria-hidden="true"></div>
 
-        <!-- Left: Layered Statue Visuals -->
-        <div class="hero-visuals">
-            <img src="statue drawing.png" alt="Statue line art drawing" class="statue-drawing">
-            <img src="statue.png" alt="Classical statue bust" class="statue-main">
+        <div class="hero-layer hero-drawing">
+            <img src="statue drawing.png" alt="Statue line art drawing">
         </div>
 
-        <!-- Right: Exact Hero Copy & Liquid-Fill Buttons -->
-        <div class="hero-content">
-            <p class="hero-greeting">HELLO, I'M MAYYAR.</p>
-            <h1 class="hero-headline">Ideas, visuals &<br>everything in between.</h1>
-            <div class="hero-buttons">
-                <a href="#work" class="btn-liquid btn-primary">
-                    <span>Explore my work &#x2197;</span>
-                </a>
-                <a href="#about" class="btn-liquid btn-secondary">
-                    <span>More about me</span>
-                </a>
+        <div class="hero-title-wrap">
+            <h1 class="hero-title">MAYYAR</h1>
+        </div>
+
+        <div class="hero-layer hero-statue">
+            <img src="statue.png" alt="Classical statue bust">
+        </div>
+
+        <a href="#about" class="scroll-cue">SCROLL TO DISCOVER</a>
+        <div class="hero-fade"></div>
+    </section>
+
+    <!-- قسم About (Paper Layer) -->
+    <section id="about" class="about">
+        <div class="about-bg-text" aria-hidden="true">MAYYAR</div>
+        <div class="about-container">
+            <!-- الخريطة التفاعلية -->
+            <div class="about-map-area">
+                <canvas id="egyptCanvas" aria-label="Plum particle map of Egypt"></canvas>
+                <p class="map-caption">EGYPT · CAIRO & BEYOND</p>
+            </div>
+
+            <!-- المحتوى والنص -->
+            <div class="about-content">
+                <div class="portrait-and-text">
+                    <div class="portrait-box">
+                        <img src="my picture.jpg" alt="Mayyar" />
+                    </div>
+
+                    <div class="bio-text">
+                        <h2>A little about the mind behind the work.</h2>
+                        <p>I'm Mayyar, a graphic design student with a growing interest in branding, visual identity and digital experiences.</p>
+                        <p>I enjoy exploring ideas, experimenting with different visual directions and turning concepts into thoughtful designs.</p>
+                        <p>For me, design is more than making something look good. It's about creating something that communicates, connects and leaves an impression.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
     <script src="script.js"></script>
-</body>
-</html>
-<section class="about" id="about">
-    <div class="about-container">
-        <!-- الخريطة على الشمال -->
-        <div class="about-map-area">
-            <canvas id="egyptCanvas" aria-label="Dark red particle map of Egypt"></canvas>
-            <p class="map-caption">EGYPT · CAIRO & BEYOND</p>
-        </div>
-
-        <!-- المحتوى والنص على اليمين -->
-        <div class="about-content">
-            <div class="bio-header">
-                <h2 class="about-heading">A little about the mind behind the work.</h2>
-            </div>
-
-            <div class="portrait-and-text">
-                <div class="portrait-box">
-                    <img src="my picture.png" alt="Mayyar" />
-                </div>
-                <div class="bio-text">
-                    <p>I'm Mayyar, a graphic design student with a growing interest in branding, visual identity and digital experiences.</p>
-                    <p>I enjoy exploring ideas, experimenting with different visual directions and turning concepts into thoughtful designs.</p>
-                    <p>For me, design is more than making something look good. It's about creating something that communicates, connects and leaves an impression.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-<section class="about" id="about">
-    <div class="about-bg-text" aria-hidden="true">MAYYAR</div>
-    <div class="about-container">
-        <!-- Map Area with transparent canvas -->
-        <div class="about-map-area">
-            <canvas id="egyptCanvas" aria-label="Plum particle map of Egypt"></canvas>
-            <p class="map-caption">EGYPT · CAIRO & BEYOND</p>
-        </div>
-
-        <!-- Bio Content -->
-        <div class="about-content">
-            <div class="portrait-box">
-                <img src="my-picture.jpg" alt="Mayyar" />
-            </div>
-            <div class="bio-text">
-                <h2>A little about the mind behind the work.</h2>
-                <p>I'm Mayyar, a graphic design student with a growing interest in branding, visual identity and digital experiences.</p>
-                <p>I enjoy exploring ideas, experimenting with different visual directions and turning concepts into thoughtful designs.</p>
-                <p>For me, design is more than making something look good. It's about creating something that communicates, connects and leaves an impression.</p>
-            </div>
-        </div>
-    </div>
-</section>
-<section class="about" id="about">
-  <div class="about-container">
-    <div class="about-map-area">
-      <canvas id="egyptCanvas"></canvas>
-      <p class="map-caption">EGYPT · CAIRO & BEYOND</p>
-    </div>
-    <div class="about-content">
-      <div class="portrait-box">
-        <img src="my-picture.jpg" alt="Mayyar" />
-      </div>
-      <div class="bio-text">
-        <h2>A little about the mind behind the work.</h2>
-        <p>I'm Mayyar, a graphic design student with a growing interest in branding, visual identity and digital experiences.</p>
-        <p>I enjoy exploring ideas, experimenting with different visual directions and turning concepts into thoughtful designs.</p>
-        <p>For me, design is more than making something look good. It's about creating something that communicates, connects and leaves an impression.</p>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="about" id="about">
-  <div class="about-container">
-    <div class="about-map-area">
-      <canvas id="egyptCanvas"></canvas>
-      <p class="map-caption">EGYPT · CAIRO & BEYOND</p>
-    </div>
-    <div class="about-content">
-      <div class="portrait-box">
-        <!-- صورتك محطوطة هنا زي ما هي -->
-        <img src="my picture.jpg" alt="portrait" />
-      </div>
-      <div class="bio-text">
-        <h2>A little about the mind behind the work.</h2>
-        <p>I'm Mayyar, a graphic design student with a growing interest in branding, visual identity and digital experiences.</p>
-        <p>I enjoy exploring ideas, experimenting with different visual directions and turning concepts into thoughtful designs.</p>
-        <p>For me, design is more than making something look good. It's about creating something that communicates, connects and leaves an impression.</p>
-      </div>
-    </div>
-  </div>
-</section>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Me - Mayyar</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <section id="about" class="about-section">
-        <header class="about-header">
-            <h2 class="section-title">A LITTLE ABOUT THE MIND BEHIND THE WORK.</h2>
-        </header>
-
-        <div class="content-wrapper">
-            <!-- صورة Mayyar -->
-            <div class="portrait-box">
-                <img src="my picture.jpg" alt="Mayyar">
-            </div>
-
-            <!-- النص والتعريف الشخصي -->
-            <div class="intro-text">
-                <p>I'm Mayyar, a graphic design student with a growing interest in branding, visual identity and digital experiences.</p>
-                <p>I enjoy exploring ideas, experimenting with different visual directions and turning concepts into thoughtful designs.</p>
-                <p>For me, design is more than making something look good. It's about creating something that communicates, connects, and leaves an impression.</p>
-            </div>
-        </div>
-
-        <!-- مسار الخريطة والأنيميشن -->
-        <div class="map-container">
-            <canvas id="egyptCanvas"></canvas>
-        </div>
-    </section>
-
-    <script id="script-embed" src="script.js"></script>
 </body>
 </html>
