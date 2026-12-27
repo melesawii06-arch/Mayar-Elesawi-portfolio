@@ -3,52 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mayyar - Portfolio</title>
+    <title>Mayyar Elesawi - Portfolio</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- الجزء الأول: الهيرو -->
-    <section id="home" class="hero">
-        <div class="hero-spotlight"></div>
-
-        <div class="hero-bg-drawing" aria-hidden="true">
-            <img src="images/statue-drawing.png" alt="" class="statue-drawing-img">
+    <!-- Hero Section -->
+    <section id="home">
+        <div class="hero-art-container">
+            <img src="images/statue drawing.png" alt="Statue Drawing" class="statue-drawing">
+            <img src="images/statue.png" alt="Statue" class="statue-foreground">
         </div>
-
-        <div class="hero-fg-statue">
-            <img src="images/statue.png" alt="Statuary Art" class="statue-img">
-        </div>
-
         <div class="hero-content">
-            <p class="hero-greeting">HELLO, IM MAYYAR.</p>
-            <h2 class="hero-tagline">Ideas, visuals & everything in between.</h2>
-            <p class="hero-subtext">
-                I’m a graphic design student exploring the intersection of branding, digital experiences and visual storytelling.
-            </p>
-            <div class="hero-buttons">
-                <a href="#work" class="hero-btn primary">Explore my work</a>
-                <a href="#about" class="hero-btn secondary">More about me</a>
+            <h1 class="hero-title">MAYYAR</h1>
+            <button class="cta-button" onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})">EXPLORE WORK</button>
+        </div>
+    </section>
+
+    <!-- Integrated About Me & Map Section -->
+    <section id="about">
+        <canvas id="egypt-map-canvas"></canvas>
+        <div class="about-content">
+            <div class="about-left"></div>
+            <div class="about-right">
+                <div>
+                    <h2 class="about-heading">ABOUT ME</h2>
+                    <p class="bio-text">I'm <span class="bio-highlight">Mayyar</span>, a graphic design student with a growing interest in <span class="bio-highlight">branding, visual identity</span>, and digital experiences.</p>
+                </div>
+                <div class="bio-text">
+                    I enjoy exploring ideas, experimenting with different visual directions and turning concepts into thoughtful designs.<br><br>
+                    For me, design is more than making something look good. It's about creating something that communicates, connects and leaves an impression.
+                </div>
+                <div>
+                    <img src="images/my picture.png" alt="Mayyar" class="profile-image">
+                </div>
             </div>
         </div>
-
-        <div class="hero-bottom-left">
-            <h1 class="hero-name">MAYYAR</h1>
-        </div>
-    </section>
-
-    <!-- الجزء الثاني: عني -->
-    <section id="about" class="content-layer">
-        <span class="section-kicker">ABOUT ME</span>
-        <h2 class="section-title">A LITTLE ABOUT THE MIND BEHIND THE WORK.</h2>
-        <p class="section-body">
-            I’m Mayyar, a graphic design student focusing on branding, digital experiences, and visual storytelling.
-        </p>
-    </section>
-
-    <!-- الجزء الثالث: الأعمال -->
-    <section id="work" class="content-layer">
-        <h2 class="section-title">SELECTED WORKS</h2>
     </section>
 
     <script src="script.js"></script>

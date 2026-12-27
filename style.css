@@ -1,263 +1,187 @@
 :root {
-  --bg-burgundy: #3a0c16; /* الخمري الداكن */
-  --bg-layer: #fcfaf8;
-  --text-light: #f6f3f1;
-  --text-dark: #1a1818;
-}
-
-html {
-  scroll-behavior: smooth;
-  margin: 0;
-  padding: 0;
+    --bg-color: #5C1D24; /* Deep Plum Red */
+    --bg-secondary: #2C0C10; /* Darker Obsidian Plum */
+    --text-primary: #FFF8F2; /* Cream White */
+    --text-secondary: #BFA89F; /* Soft Muted Brown/Gold */
+    --accent-color: #8A152E; /* Richer Crimson */
+    --font-display: 'Katibeh', serif;
+    --font-body: 'Inter', sans-serif;
 }
 
 body {
-  margin: 0;
-  padding: 0;
-  font-family: 'Inter', sans-serif;
-  background-color: var(--bg-burgundy);
-  color: var(--text-dark);
-}
-
-/* Navigation */
-.navbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  padding: 2rem 6%;
-  z-index: 100;
-  display: flex;
-  justify-content: flex-end;
-}
-
-.nav-links {
-  display: flex;
-  gap: 2.5rem;
-}
-
-.nav-link {
-  color: var(--text-light);
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.9rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  opacity: 0.8;
-  transition: opacity 0.3s ease;
-}
-
-.nav-link:hover {
-  opacity: 1;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
 }
 
 /* Hero Section */
-.hero {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  width: 100%;
-  background-color: var(--bg-burgundy);
-  color: var(--text-light);
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  z-index: 1;
-  padding: 0 6%;
+#home {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 10%;
+    position: relative;
+    background: linear-gradient(180deg, var(--bg-color), var(--bg-secondary));
 }
 
-/* Spotlight Effect */
-.hero-spotlight {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 6;
-  background: radial-gradient(
-    circle 320px at var(--mx, -50%) var(--my, -50%),
-    rgba(255, 255, 255, 0.35) 0%,
-    rgba(255, 255, 255, 0.05) 55%,
-    transparent 80%
-  );
-  transition: background 0.15s ease-out;
+.hero-art-container {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 45%;
+    max-width: 600px;
+    pointer-events: none;
+    z-index: 1;
 }
 
-/* Dark Cover to keep image hidden until light hits */
-.hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at center, rgba(0, 0, 0, 0.2) 0%, rgba(58, 12, 22, 0.95) 85%);
-  z-index: 5;
-  pointer-events: none;
+.statue-drawing {
+    position: absolute;
+    right: 15%;
+    top: 0;
+    width: 80%;
+    opacity: 0.35;
+    mix-blend-mode: screen;
+    filter: drop-shadow(0 0 20px rgba(138, 21, 46, 0.3));
 }
 
-/* Background Line Art */
-.hero-bg-drawing {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  filter: brightness(20%) contrast(150%);
+.statue-foreground {
+    position: relative;
+    width: 65%;
+    object-fit: contain;
+    filter: contrast(1.1) brightness(0.9);
+    z-index: 2;
 }
 
-.statue-drawing-img {
-  height: 95vh;
-  width: auto;
-  opacity: 0.7;
-  mix-blend-mode: screen;
-  user-select: none;
-}
-
-/* Foreground Statue */
-.hero-fg-statue {
-  position: absolute;
-  bottom: 0;
-  left: 14%; /* إزاحة لليمين عشان ما يتقص من اليسار */
-  z-index: 2;
-  pointer-events: none;
-  filter: brightness(15%) contrast(180%);
-}
-
-.statue-img {
-  height: 95vh;
-  width: auto;
-}
-
-/* Content Area */
 .hero-content {
-  position: relative;
-  z-index: 7;
-  max-width: 500px;
-  margin-left: auto;
-  margin-right: 10%;
+    position: relative;
+    z-index: 3;
+    max-width: 50%;
 }
 
-.hero-greeting {
-  letter-spacing: 0.1em;
-  font-size: 0.8rem;
-  opacity: 0.8;
-  margin-bottom: 1rem;
+.hero-title {
+    font-family: var(--font-display);
+    font-size: 7rem;
+    margin: 0;
+    line-height: 1;
+    letter-spacing: -2px;
 }
 
-.hero-tagline {
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  line-height: 1.1;
-  font-weight: 600;
-  margin: 0 0 1.5rem 0;
+.cta-button {
+    margin-top: 2rem;
+    padding: 1rem 2.5rem;
+    background: transparent;
+    color: var(--text-primary);
+    border: 2px solid var(--text-primary);
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.3s ease;
+    z-index: 1;
 }
 
-.hero-subtext {
-  font-size: 1rem;
-  line-height: 1.6;
-  opacity: 0.9;
-  margin-bottom: 2rem;
+.cta-button::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background-color: var(--accent-color);
+    transition: left 0.4s ease;
+    z-index: -1;
+    border-radius: inherit;
 }
 
-/* Custom Liquid Fill Buttons */
-.hero-buttons {
-  display: flex;
-  gap: 1.5rem;
-  align-items: center;
+.cta-button:hover {
+    color: #fff;
 }
 
-.hero-btn {
-  padding: 0.9rem 2rem;
-  border-radius: 999px;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.9rem;
-  transition: all 0.3s ease;
-  cursor: pointer;
+.cta-button:hover::after {
+    left: 0;
 }
 
-.hero-btn.primary {
-  position: relative;
-  background: transparent;
-  color: var(--text-light);
-  border: 1px solid var(--text-light);
-  overflow: hidden;
-  z-index: 1;
+/* Integrated About Me & Map Section */
+#about {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10%;
+    position: relative;
+    background: radial-gradient(circle at 30% 50%, var(--bg-color), var(--bg-secondary));
 }
 
-.hero-btn.primary::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -101%;
-  width: 100%;
-  height: 100%;
-  background-color: var(--text-light);
-  transition: left 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  z-index: -1;
+#egypt-map-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
 }
 
-.hero-btn.primary:hover::before {
-  left: 0;
+.about-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4rem;
 }
 
-.hero-btn.primary:hover {
-  color: var(--bg-dark); /* الأسود وقت التعبئة */
+.about-left {
+    flex: 1;
 }
 
-.hero-btn.secondary {
-  border: 1px solid var(--text-light);
-  color: var(--text-light);
+.about-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 550px;
+    background: rgba(44, 12, 16, 0.6);
+    padding: 3rem;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.hero-btn.secondary:hover {
-  background-color: var(--text-light);
-  color: var(--bg-dark);
+.about-heading {
+    font-family: var(--font-display);
+    font-size: 4rem;
+    margin: 0;
+    color: var(--text-primary);
+    line-height: 1.1;
 }
 
-/* Large Bottom Left Title */
-.hero-bottom-left {
-  position: absolute;
-  bottom: 2rem;
-  left: 6%;
-  z-index: 7;
-  pointer-events: none;
+.bio-text {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
 }
 
-.hero-name {
-  margin: 0;
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(4rem, 12vw, 9rem);
-  line-height: 0.8;
-  color: var(--text-light);
-  opacity: 0.9;
+.bio-highlight {
+    color: var(--text-primary);
+    font-weight: 500;
 }
 
-/* Content Layers below */
-.content-layer {
-  position: relative;
-  z-index: 10;
-  background-color: var(--bg-layer);
-  min-height: 100vh;
-  padding: 8rem 10% 4rem;
-  box-shadow: 0 -20px 40px rgba(0, 0, 0, 0.4);
-}
-
-.section-kicker {
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
-  color: var(--bg-burgundy);
-  font-weight: 600;
-  display: block;
-  margin-bottom: 1rem;
-}
-
-.section-title {
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(2rem, 3.5vw, 3rem);
-  margin: 0 0 2rem 0;
-}
-
-.section-body {
-  max-width: 600px;
-  line-height: 1.8;
-  font-size: 1.1rem;
+.profile-image {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.1);
 }
