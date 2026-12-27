@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mayyar — Graphic Design Portfolio</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <!-- القائمة العلوية -->
     <header class="navbar">
         <nav aria-label="Primary navigation">
             <a href="#hero">HOME</a>
@@ -18,50 +18,66 @@
         </nav>
     </header>
 
-    <!-- قسم الهيرو (Desktop Layer) -->
     <section id="hero" class="hero">
-        <div class="spotlight" aria-hidden="true"></div>
+        <!-- Cursor Spotlight Overlay -->
+        <div class="spotlight"></div>
 
-        <div class="hero-layer hero-drawing">
-            <img src="statue drawing.png" alt="Statue line art drawing">
+        <!-- Left/Background: Layered Statue Visuals -->
+        <div class="hero-visuals">
+            <img src="statue drawing.png" alt="Statue line art drawing" class="statue-drawing">
+            <img src="statue.png" alt="Classical statue bust" class="statue-main">
         </div>
 
-        <div class="hero-title-wrap">
-            <h1 class="hero-title">MAYYAR</h1>
+        <!-- Right/Foreground: Hero Copy & Liquid-Fill Buttons -->
+        <div class="hero-content">
+            <p class="hero-greeting">HELLO, I'M MAYYAR.</p>
+            <h1 class="hero-headline">Ideas, visuals &<br>everything in between.</h1>
+            <p class="hero-subtext">I'm a graphic design student and creative thinker exploring the intersection of branding, digital experiences and visual storytelling.</p>
+            
+            <div class="hero-buttons">
+                <a href="#work" class="btn-liquid btn-primary">
+                    <span>Explore my work &#x2197;</span>
+                </a>
+                <a href="#about" class="btn-liquid btn-secondary">
+                    <span>More about me</span>
+                </a>
+            </div>
         </div>
-
-        <div class="hero-layer hero-statue">
-            <img src="statue.png" alt="Classical statue bust">
-        </div>
-
-        <a href="#about" class="scroll-cue">SCROLL TO DISCOVER</a>
-        <div class="hero-fade"></div>
     </section>
 
-    <!-- قسم About (Paper Layer) -->
-    <section id="about" class="about">
-        <div class="about-bg-text" aria-hidden="true">MAYYAR</div>
-        <div class="about-container">
-            <!-- الخريطة التفاعلية -->
-            <div class="about-map-area">
-                <canvas id="egyptCanvas" aria-label="Plum particle map of Egypt"></canvas>
-                <p class="map-caption">EGYPT · CAIRO & BEYOND</p>
-            </div>
+    <!-- About Me Section with Cream Paper Layer -->
+    <section id="about" class="about-section">
+        <!-- Anchored MAYYAR Typographic element at the top of the About section -->
+        <div class="about-wordmark-container">
+            <span class="about-wordmark">MAYYAR</span>
+        </div>
 
-            <!-- المحتوى والنص -->
+        <div class="about-container">
+            <!-- Left Column: Portrait and Bio Text -->
             <div class="about-content">
+                <div class="bio-header">
+                    <h2 class="section-title">A little about the mind behind the work.</h2>
+                </div>
+
                 <div class="portrait-and-text">
                     <div class="portrait-box">
-                        <img src="my picture.jpg" alt="Mayyar" />
+                        <img src="my picture.jpg" alt="Mayyar Portfolio Portrait">
                     </div>
 
                     <div class="bio-text">
-                        <h2>A little about the mind behind the work.</h2>
                         <p>I'm Mayyar, a graphic design student with a growing interest in branding, visual identity and digital experiences.</p>
                         <p>I enjoy exploring ideas, experimenting with different visual directions and turning concepts into thoughtful designs.</p>
                         <p>For me, design is more than making something look good. It's about creating something that communicates, connects and leaves an impression.</p>
                     </div>
                 </div>
+            </div>
+
+            <!-- Right Column: Egypt Interactive Map Area -->
+            <div class="about-map-area">
+                <div class="map-container">
+                    <canvas id="egyptCanvas" aria-label="Plum particle map of Egypt"></canvas>
+                </div>
+                <p class="map-caption">EGYPT · CAIRO & BEYOND</p>
             </div>
         </div>
     </section>

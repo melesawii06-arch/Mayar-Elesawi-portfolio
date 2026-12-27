@@ -1,4 +1,13 @@
 document.addEventListener("DOMContentLoaded", () => {
+    // 1. تحريك كشاف الضوء (Spotlight) في Hero
+    const spotlight = document.querySelector('.spotlight');
+    if (spotlight) {
+        window.addEventListener('mousemove', (e) => {
+            spotlight.style.transform = `translate3d(${e.clientX - 300}px, ${e.clientY - 300}px, 0)`;
+        });
+    }
+
+    // 2. إعداد الكانفاس والأنيميشن للخريطة
     const canvas = document.getElementById('egyptCanvas');
     if (!canvas) return;
 
@@ -6,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let particles = [];
     let isAnimated = false;
 
-    // إحداثيات الخريطة
+    // إحداثيات حدود مصر ونهر النيل
     const egyptCoordinates = [
         {x: 0.50, y: 0.12}, {x: 0.38, y: 0.22},
         {x: 0.22, y: 0.40}, {x: 0.25, y: 0.60},
@@ -22,19 +31,22 @@ document.addEventListener("DOMContentLoaded", () => {
     ];
 
     function resizeCanvas() {
-        canvas.width = canvas.parentElement.clientWidth;
-        canvas.height = canvas.clientWidth * 1.3;
+        if(canvas.parentElement) {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+        }
     }
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
 
-    // تشغيل نغمة عند ظهور الخريطة
+    // تشغيل نغمة هادئة ومدمجة عبر Web Audio API
     let audioCtx = null;
     function playMelody() {
         try {
             if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
             if (audioCtx.state === 'suspended') audioCtx.resume();
 
+            // نغمات متناغمة لطيفة
             const notes = [523.25, 659.25, 783.99, 1046.50];
             notes.forEach((freq, i) => {
                 const osc = audioCtx.createOscillator();
@@ -43,30 +55,35 @@ document.addEventListener("DOMContentLoaded", () => {
                 osc.frequency.setValueAtTime(freq, audioCtx.currentTime + i * 0.2);
 
                 gain.gain.setValueAtTime(0, audioCtx.currentTime + i * 0.2);
-                gain.gain.linearRampToValueAtTime(0.08, audioCtx.currentTime + i * 0.2 + 0.1);
-                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.2 + 1.5);
+                gain.gain.linearRampToValueAtTime(0.06, audioCtx.currentTime + i * 0.2 + 0.1);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.2 + 1.8);
 
                 osc.connect(gain);
                 gain.connect(audioCtx.destination);
+
                 osc.start(audioCtx.currentTime + i * 0.2);
-                osc.stop(audioCtx.currentTime + i * 0.2 + 1.6);
+                osc.stop(audioCtx.currentTime + i * 0.2 + 2.0);
             });
-        } catch (e) {}
+        } catch (e) {
+            console.log("Audio waiting for user interaction");
+        }
     }
 
     function createParticles() {
         particles = [];
-        const addLine = (coords, color, count) => {
+        const addLine = (coords, color, density) => {
             for (let i = 0; i < coords.length - 1; i++) {
                 const start = coords[i];
                 const end = coords[i+1];
-                for (let j = 0; j < count; j++) {
-                    const t = j / count;
+                for (let j = 0; j < density; j++) {
+                    const t = j / density;
+                    const tx = (start.x + (end.x - start.x) * t) * canvas.width;
+                    const ty = (start.y + (end.y - start.y) * t) * canvas.height;
                     particles.push({
                         x: Math.random() * canvas.width,
                         y: Math.random() * canvas.height,
-                        targetX: (start.x + (end.x - start.x) * t) * canvas.width,
-                        targetY: (start.y + (end.y - start.y) * t) * canvas.height,
+                        targetX: tx,
+                        targetY: ty,
                         size: Math.random() * 2 + 1,
                         color: color,
                         speed: 0.03 + Math.random() * 0.02
@@ -75,8 +92,10 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         };
 
-        addLine(egyptCoordinates.concat(egyptCoordinates[0]), '#7a151b', 16);
-        addLine(nileCoordinates, '#5c1d24', 12);
+        // رسم حدود مصر بلون Plum
+        addLine(egyptCoordinates.concat(egyptCoordinates[0]), '#7A151B', 16);
+        // رسم النيل
+        addLine(nileCoordinates, '#7A151B', 12);
     }
 
     function animate() {
@@ -102,7 +121,7 @@ document.addEventListener("DOMContentLoaded", () => {
             playMelody();
             animate();
         }
-    }, { threshold: 0.2 });
+    }, { threshold: 0.15 });
 
     observer.observe(document.getElementById('about'));
 });
