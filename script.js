@@ -68,3 +68,87 @@ function animateMap() {
 window.addEventListener("resize", initMapParticles);
 initMapParticles();
 animateMap();
+const canvas = document.getElementById("egyptCanvas");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let animationFrameId;
+
+// Target points shaping Egypt (normalized coordinates)
+const egyptCoordinates = [
+    {x: 0.50, y: 0.15}, // Delta top
+    {x: 0.35, y: 0.25}, // West coast
+    {x: 0.20, y: 0.45}, // Western desert edge
+    {x: 0.30, y: 0.60},
+    {x: 0.25, y: 0.80},
+    {x: 0.45, y: 0.85},
+    {x: 0.60, y: 0.70}, // Southern border roughly
+    {x: 0.75, y: 0.55}, // Red Sea coast
+    {x: 0.60, y: 0.35}, // Sinai split
+    {x: 0.55, y: 0.20}
+];
+
+function initParticles() {
+    const width = canvas.width = canvas.parentElement.clientWidth;
+    const height = canvas.height = width * 1.3;
+    particles = [];
+
+    for (let i = 0; i < 400; i++) {
+        // Start randomly from off-screen edges
+        const startFromLeft = Math.random() < 0.5;
+        const startX = startFromLeft ? -20 : width + 20;
+        const startY = Math.random() * height;
+
+        // Target a random coordinate meant to form the map
+        const targetCoord = egyptCoordinates[Math.floor(Math.random() * egyptCoordinates.length)];
+        const targetX = width * targetCoord.x + (Math.random() - 0.5) * 40;
+        const targetY = height * targetCoord.y + (Math.random() - 0.5) * 40;
+
+        particles.push({
+            x: startX,
+            y: startY,
+            targetX: targetX,
+            targetY: targetY,
+            vx: (targetX - startX) * 0.03, // Velocity to reach target smoothly
+            vy: (targetY - startY) * 0.03,
+            size: Math.random() * 2.5 + 0.8,
+            alpha: Math.random() * 0.6 + 0.4
+        });
+    }
+}
+
+function drawMap() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+        // Move towards target
+        p.x += p.vx;
+        p.y += p.vy;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(122, 21, 27, ${p.alpha})`; // Plum color
+        ctx.fill();
+    });
+
+    animationFrameId = requestAnimationFrame(drawMap);
+}
+
+// Trigger smooth assembly on scroll
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            initParticles();
+            if (!animationFrameId) drawMap();
+        } else {
+            cancelAnimationFrame(animationFrameId);
+            animationFrameId = null;
+        }
+    });
+}, { threshold: 0.2 });
+
+observer.observe(document.getElementById("about"));
+
+window.addEventListener("resize", () => {
+    initParticles();
+});
