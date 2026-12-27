@@ -250,4 +250,41 @@ body {
         width: 100%;
         height: clamp(280px, 46vh, 420px);
     }
+}#hero {
+    overflow: visible !important;
+}
+
+.spotlight {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 9999 !important;
+    pointer-events: none !important;
+    background: radial-gradient(circle 300px at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 248, 242, 0.28) 0%,
+        rgba(189, 70, 83, 0.16) 38%,
+        rgba(38, 6, 15, 0.45) 75%
+    ) !important;
+    mix-blend-mode: soft-light !important;
+}
+
+.statue-drawing {
+    position: absolute !important;
+    left: 15% !important;
+    bottom: 0 !important;
+    width: auto !important;
+    height: 85% !important;
+    max-height: 550px !important;
+    z-index: 1 !important;
+    opacity: 0.5 !important;
+}
+
+.statue-main {
+    position: absolute !important;
+    right: 15% !important;
+    bottom: 0 !important;
+    width: auto !important;
+    height: 90% !important;
+    max-height: 600px !important;
+    z-index: 2 !important;
+    opacity: 1 !important;
 }
