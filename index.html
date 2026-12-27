@@ -45,63 +45,30 @@
     <script src="script.js"></script>
 </body>
 </html>
-<!DOCTYPE html>
-<html lang="en">
-<head>    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mayyar — Graphic Design Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-    <!-- HERO SECTION -->
-    <section class="hero" id="hero">
-        <div class="hero-layer hero-drawing" data-speed="0.18">
-            <img src="statuedrawing.png" alt="Classical statue line drawing" />
+<section class="about" id="about">
+    <div class="about-container">
+        <!-- الخريطة على الشمال -->
+        <div class="about-map-area">
+            <canvas id="egyptCanvas" aria-label="Dark red particle map of Egypt"></canvas>
+            <p class="map-caption">EGYPT · CAIRO & BEYOND</p>
         </div>
-        <div class="hero-layer hero-title-wrap" data-speed="0.08">
-            <h1 class="hero-title">MAYYAR</h1>
-        </div>
-        <div class="hero-layer hero-statue" data-speed="0.28">
-            <img src="statue.png" alt="Sculptural statue foreground" />
-        </div>
-        <div class="hero-fade" aria-hidden="true"></div>
-        <a href="#about" class="scroll-cue">Scroll to explore ↓</a>
-    </section>
 
-    <!-- ABOUT ME SECTION -->
-    <section class="about" id="about">
-        <div class="about-inner">
-            <div class="about-content">
-                <div>
-                    <p class="eyebrow">About Me</p>
-                    <h2 class="about-heading">Branding, Digital Experiences & Visual Storytelling</h2>
+        <!-- المحتوى والنص على اليمين -->
+        <div class="about-content">
+            <div class="bio-header">
+                <h2 class="about-heading">A little about the mind behind the work.</h2>
+            </div>
+
+            <div class="portrait-and-text">
+                <div class="portrait-box">
+                    <img src="my picture.png" alt="Mayyar" />
                 </div>
-                <div class="bio-row">
-                    <div class="portrait-frame">
-                        <img src="my picture.png" alt="Portrait of Mayyar" />
-                    </div>
-                    <div>
-                        <p class="bio-text">
-                            I'm <strong>Mayyar</strong>, a graphic design student based in Egypt with a focus on building distinctive brand identities, thoughtful digital experiences, and expressive visual storytelling. My work bridges classical form with modern editorial rhythm—pairing tactile textures, strong typography, and intentional motion to create work that lingers.
-                        </p>
-                        <div class="bio-meta">
-                            <span class="pill">Brand Identity</span>
-                            <span class="pill">Digital Experiences</span>
-                            <span class="pill">Visual Storytelling</span>
-                        </div>
-                    </div>
+                <div class="bio-text">
+                    <p>I'm Mayyar, a graphic design student with a growing interest in branding, visual identity and digital experiences.</p>
+                    <p>I enjoy exploring ideas, experimenting with different visual directions and turning concepts into thoughtful designs.</p>
+                    <p>For me, design is more than making something look good. It's about creating something that communicates, connects and leaves an impression.</p>
                 </div>
             </div>
-            <div class="map-card">
-                <canvas id="egyptCanvas" aria-label="Interactive dark red particle map of Egypt"></canvas>
-                <p class="map-caption">Egypt · Cairo & Beyond</p>
-            </div>
         </div>
-    </section>
-
-    <script src="script.js"></script>
-</body>
-</html>
+    </div>
+</section>
