@@ -151,4 +151,87 @@ observer.observe(document.getElementById("about"));
 
 window.addEventListener("resize", () => {
     initParticles();
+});document.addEventListener("DOMContentLoaded", () => {
+  const canvas = document.getElementById("egyptCanvas");
+  if (!canvas) return;
+
+  const ctx = canvas.getContext("2d");
+  let particles = [];
+  let isAnimated = false;
+
+  const egyptCoordinates = [
+    {x: 0.48, y: 0.12},
+    {x: 0.35, y: 0.22},
+    {x: 0.22, y: 0.45},
+    {x: 0.28, y: 0.65},
+    {x: 0.40, y: 0.82},
+    {x: 0.58, y: 0.75},
+    {x: 0.72, y: 0.55},
+    {x: 0.60, y: 0.35},
+    {x: 0.55, y: 0.18}
+  ];
+
+  function initParticles() {
+    const width = canvas.width = canvas.parentElement.clientWidth;
+    const height = canvas.height = width * 1.2;
+    particles = [];
+
+    const targetPoints = egyptCoordinates.map(coord => ({
+      x: width * coord.x,
+      y: height * coord.y
+    }));
+
+    for (let i = 0; i < 400; i++) {
+      const startFromLeft = Math.random() < 0.5;
+      const startX = startFromLeft ? -50 : width + 50;
+      const startY = Math.random() * height;
+
+      const target = targetPoints[Math.floor(Math.random() * targetPoints.length)];
+      const targetX = target.x + (Math.random() - 0.5) * 30;
+      const targetY = target.y + (Math.random() - 0.5) * 30;
+
+      particles.push({
+        x: startX,
+        y: startY,
+        targetX: targetX,
+        targetY: targetY,
+        vx: (targetX - startX) * 0.04,
+        vy: (targetY - startY) * 0.04,
+        size: Math.random() * 2 + 0.8,
+        alpha: Math.random() * 0.6 + 0.4
+      });
+    }
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(122, 21, 27, ${p.alpha})`; // Plum color (#7a151b)
+      ctx.fill();
+    });
+
+    requestAnimationFrame(render);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !isAnimated) {
+        isAnimated = true;
+        initParticles();
+        render();
+      }
+    });
+  }, { threshold: 0.3 });
+
+  observer.observe(document.getElementById("about"));
+
+  window.addEventListener("resize", () => {
+    initParticles();
+  });
 });
