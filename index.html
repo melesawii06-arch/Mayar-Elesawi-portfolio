@@ -5,30 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mayyar Elesawi - Portfolio</title>
     <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
 
+    <header class="navbar">
+        <nav>
+            <a href="#home">HOME</a>
+            <a href="#work">WORK</a>
+            <a href="#about">ABOUT</a>
+            <a href="#contact">CONTACT</a>
+        </nav>
+    </header>
+
     <section id="hero">
         <div class="hero-content">
-            <h1 class="hero-title">MAYYAR</h1>
-            <p class="hero-subtitle">Visual Storytelling & Branding</p>
+            <span class="greeting">HELLO, I'M MAYYAR.</span>
+            <h1 class="hero-title">Ideas, visuals &<br>everything in between.</h1>
+            <p class="hero-subtitle">I'm a graphic design student and creative thinker exploring the intersection of branding, digital experiences and visual storytelling.</p>
             
             <div class="button-group">
-                <a href="#work" class="btn-explore">
-                    <span class="btn-text">EXPLORE WORK</span>
-                    <span class="btn-circle"></span>
+                <a href="#work" class="btn btn-explore">
+                    <span>Explore my work</span>
+                    <span class="arrow">↗</span>
                 </a>
+                <a href="#about" class="btn-secondary">More about me</a>
             </div>
         </div>
 
         <div class="visual-container">
-            <!-- Background Layer: Line Art -->
             <img src="statue-drawing.png" alt="Statue Line Art" class="layer-drawing">
-            
-            <!-- Foreground Layer: Main Statue -->
-            <img src="statue.png" alt="Statue" class="layer-statue">
-            
-            <!-- Interactive Torch/Spotlight -->
+            <img src="statue.png" alt="Main Statue" class="layer-statue">
             <div class="torch"></div>
         </div>
     </section>

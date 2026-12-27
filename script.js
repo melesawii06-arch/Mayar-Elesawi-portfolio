@@ -1,5 +1,5 @@
-// Track mouse movement to update the torch position
 const visualContainer = document.querySelector('.visual-container');
+const layers = document.querySelectorAll('.layer-drawing, .layer-statue');
 
 visualContainer.addEventListener('mousemove', (e) => {
     const rect = visualContainer.getBoundingClientRect();
@@ -10,8 +10,8 @@ visualContainer.addEventListener('mousemove', (e) => {
     visualContainer.style.setProperty('--mouse-y', `${y}px`);
 });
 
-// Reset torch light to center when mouse leaves
+// إطفاء الضوء عند خروج الماوس
 visualContainer.addEventListener('mouseleave', () => {
-    visualContainer.style.setProperty('--mouse-x', '50%');
-    visualContainer.style.setProperty('--mouse-y', '50%');
+    visualContainer.style.setProperty('--mouse-x', '-500px');
+    visualContainer.style.setProperty('--mouse-y', '-500px');
 });

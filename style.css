@@ -2,89 +2,122 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
 body {
-    background-color: #0d0c0d; /* Pitch dark background */
-    color: #fff;
-    font-family: sans-serif;
+    background-color: #3d0c12; /* Deep Plum/Dark Red */
+    color: #FFF8F2;
     overflow-x: hidden;
 }
 
+/* Navigation */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 30px 8%;
+    display: flex;
+    justify-content: flex-end;
+    z-index: 10;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 40px;
+}
+
+.navbar nav a {
+    color: #FFF8F2;
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+.navbar nav a:hover {
+    opacity: 1;
+}
+
+/* Hero Section */
 #hero {
-    position: relative;
-    width: 100vw;
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 10%;
-    background-color: #141314;
+    padding: 100px 8% 0 10%;
+    position: relative;
 }
 
 .hero-content {
+    max-width: 55%;
     z-index: 2;
-    max-width: 50%;
+}
+
+.greeting {
+    font-size: 1rem;
+    letter-spacing: 3px;
+    color: #BFA89F;
+    display: block;
+    margin-bottom: 20px;
 }
 
 .hero-title {
-    font-size: 6rem;
-    letter-spacing: 2px;
-    margin-bottom: 10px;
-    text-transform: uppercase;
+    font-family: 'Cinzel', serif;
+    font-size: 4.5rem;
+    line-height: 1.05;
+    margin-bottom: 25px;
+    color: #FFF8F2;
 }
 
 .hero-subtitle {
-    font-size: 1.5rem;
-    color: #888;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #D6C4BD;
+    max-width: 90%;
     margin-bottom: 40px;
 }
 
-/* Liquid-fill button styling */
+/* Buttons */
+.button-group {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
 .btn-explore {
-    position: relative;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    padding: 20px 40px;
-    color: #fff;
-    text-decoration: none;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    gap: 10px;
+    padding: 12px 28px;
+    border: 1px solid #FFF8F2;
     border-radius: 50px;
-    overflow: hidden;
-    transition: color 0.4s ease;
+    color: #FFF8F2;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
 }
 
-.btn-explore .btn-text {
-    position: relative;
-    z-index: 1;
-    font-size: 0.9rem;
-    letter-spacing: 1px;
+.btn-explore:hover {
+    background-color: #FFF8F2;
+    color: #3d0c12;
 }
 
-.btn-explore .btn-circle {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 0;
-    height: 0;
-    background-color: #a81d34; /* Accent color for liquid fill */
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    transition: width 0.6s cubic-bezier(0.25, 1, 0.5, 1), height 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-    z-index: 0;
+.btn-secondary {
+    color: #BFA89F;
+    text-decoration: none;
+    border-bottom: 1px solid #BFA89F;
+    padding-bottom: 2px;
+    font-size: 0.95rem;
 }
 
-.btn-explore:hover .btn-circle {
-    width: 300px;
-    height: 300px;
-}
-
-/* Layer container */
+/* Visuals & Spotlight */
 .visual-container {
     position: relative;
-    width: 500px;
-    height: 600px;
+    width: 450px;
+    height: 550px;
+    flex-shrink: 0;
 }
 
 .layer-drawing, .layer-statue {
@@ -93,21 +126,29 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    /* Darken images so they only reveal under the torch */
-    filter: brightness(0.08);
+    object-fit: contain;
+    transition: opacity 0.3s ease;
 }
 
-/* Spotlight/Torch Effect */
+.layer-drawing {
+    opacity: 0.15; /* تظهر خفيفة في الظلام */
+}
+
+.layer-statue {
+    opacity: 0.05; /* تظهر شبه مختفية في الظلام */
+}
+
+/* Interactive Spotlight */
 .torch {
     position: absolute;
-    inset: 0;
+    inset: -100px;
     pointer-events: none;
     background: radial-gradient(
-        circle 250px at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(255, 255, 255, 0.9) 0%,
-        rgba(168, 29, 52, 0.4) 40%,
-        rgba(0, 0, 0, 0) 75%
+        circle 280px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255, 248, 242, 0.95) 0%,
+        rgba(255, 248, 242, 0.4) 30%,
+        rgba(189, 70, 83, 0.2) 60%,
+        transparent 80%
     );
     mix-blend-mode: screen;
 }
