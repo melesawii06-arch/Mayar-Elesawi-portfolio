@@ -1,29 +1,20 @@
-window.addEventListener("scroll", () => {
-  const y = window.scrollY;
-  const statue = document.querySelector(".statue-img");
-  const drawing = document.querySelector(".statue-drawing-img");
-  const heroName = document.querySelector(".hero-name");
-
-  if (statue) {
-    statue.style.transform = `translateY(${y * 0.05}px)`;
-  }
-  if (drawing) {
-    drawing.style.transform = `translateX(15%) translateY(${y * 0.1}px)`;
-  }
-  if (heroName) {
-    heroName.style.opacity = Math.max(0, 1 - y / 400);
-  }
-});
-
-// Cursor Spotlight Effect
+// Cursor Spotlight Tracking
 const hero = document.querySelector(".hero");
 const spotlight = document.querySelector(".hero-spotlight");
+
 if (hero && spotlight) {
   hero.addEventListener("mousemove", (e) => {
     const rect = hero.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width) * 100;
     const y = ((e.clientY - rect.top) / rect.height) * 100;
+    
     hero.style.setProperty("--mx", `${x}%`);
     hero.style.setProperty("--my", `${y}%`);
+  });
+
+  // Optional: Reset center light when mouse leaves
+  hero.addEventListener("mouseleave", () => {
+    hero.style.setProperty("--mx", `50%`);
+    hero.style.setProperty("--my", `50%`);
   });
 }

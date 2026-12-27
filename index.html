@@ -1,77 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mayyar - Graphic Design Portfolio</title>
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mayyar - Portfolio</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Navigation Bar -->
-  <nav class="navbar">
-    <div class="nav-links">
-      <a href="#home" class="nav-link">Home</a>
-      <a href="#work" class="nav-link">Work</a>
-      <a href="#about" class="nav-link">About</a>
-      <a href="#contact" class="nav-link">Contact</a>
-    </div>
-  </nav>
+    <!-- الجزء الأول: الهيرو -->
+    <section id="home" class="hero">
+        <div class="hero-spotlight"></div>
 
-  <!-- Hero Section (Sticky Layer) -->
-  <section id="home" class="hero">
-    <!-- Spotlight overlay -->
-    <div class="hero-spotlight"></div>
+        <div class="hero-bg-drawing" aria-hidden="true">
+            <img src="images/statue-drawing.png" alt="" class="statue-drawing-img">
+        </div>
 
-    <!-- Background Line Art Layer -->
-    <div class="hero-bg-drawing" aria-hidden="true">
-      <img src="images/statue-drawing.png" alt="" class="statue-drawing-img" />
-    </div>
+        <div class="hero-fg-statue">
+            <img src="images/statue.png" alt="Statuary Art" class="statue-img">
+        </div>
 
-    <!-- Foreground Statue Layer -->
-    <div class="hero-fg-statue">
-      <img src="images/statue.png" alt="Classic Statue Bust" class="statue-img" />
-    </div>
+        <div class="hero-content">
+            <p class="hero-greeting">HELLO, IM MAYYAR.</p>
+            <h2 class="hero-tagline">Ideas, visuals & everything in between.</h2>
+            <p class="hero-subtext">
+                I’m a graphic design student exploring the intersection of branding, digital experiences and visual storytelling.
+            </p>
+            <div class="hero-buttons">
+                <a href="#work" class="hero-btn primary">Explore my work</a>
+                <a href="#about" class="hero-btn secondary">More about me</a>
+            </div>
+        </div>
 
-    <!-- Content Area -->
-    <div class="hero-content">
-      <p class="hero-greeting">HELLO, IM MAYYAR.</p>
-      <h2 class="hero-tagline">Ideas, visuals & everything in between.</h2>
-      <p class="hero-subtext">
-        I’m a graphic design student and creative thinker exploring the intersection of branding, digital experiences and visual storytelling.
-      </p>
-      <div class="hero-buttons">
-        <a href="#work" class="hero-btn primary">Explore my work &rarr;</a>
-        <a href="#about" class="hero-btn secondary">More about me</a>
-      </div>
-    </div>
+        <div class="hero-bottom-left">
+            <h1 class="hero-name">MAYYAR</h1>
+        </div>
+    </section>
 
-    <!-- Large Bottom Left Title -->
-    <div class="hero-bottom-left">
-      <h1 class="hero-name">MAYYAR</h1>
-    </div>
-  </section>
+    <!-- الجزء الثاني: عني -->
+    <section id="about" class="content-layer">
+        <span class="section-kicker">ABOUT ME</span>
+        <h2 class="section-title">A LITTLE ABOUT THE MIND BEHIND THE WORK.</h2>
+        <p class="section-body">
+            I’m Mayyar, a graphic design student focusing on branding, digital experiences, and visual storytelling.
+        </p>
+    </section>
 
-  <!-- Second Layer (Slides over Hero) -->
-  <section id="about" class="content-layer">
-    <div class="about-content">
-      <span class="section-kicker">ABOUT ME</span>
-      <h2 class="section-title">A LITTLE ABOUT THE MIND BEHIND THE WORK.</h2>
-      <p class="section-body">
-        I’m Mayyar, a graphic design student with a growing interest in building visual identity and digital experiences.
-      </p>
-      <p class="section-body">
-        I enjoy exploring ideas, experimenting with different visual directions, and turning concepts into thoughtful designs.
-      </p>
-    </div>
-  </section>
+    <!-- الجزء الثالث: الأعمال -->
+    <section id="work" class="content-layer">
+        <h2 class="section-title">SELECTED WORKS</h2>
+    </section>
 
-  <!-- Work Section -->
-  <section id="work" class="content-layer">
-    <h2 class="section-title">SELECTED WORKS</h2>
-    <!-- Place your work items here -->
-  </section>
-
-  <script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

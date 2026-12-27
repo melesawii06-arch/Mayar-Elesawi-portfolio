@@ -1,5 +1,5 @@
 :root {
-  --bg-dark: #121012; /* خلفية داكنة جداً */
+  --bg-burgundy: #3a0c16; /* الخمري الداكن */
   --bg-layer: #fcfaf8;
   --text-light: #f6f3f1;
   --text-dark: #1a1818;
@@ -15,7 +15,7 @@ body {
   margin: 0;
   padding: 0;
   font-family: 'Inter', sans-serif;
-  background-color: var(--bg-dark);
+  background-color: var(--bg-burgundy);
   color: var(--text-dark);
 }
 
@@ -51,13 +51,13 @@ body {
   opacity: 1;
 }
 
-/* Hero Section (Sticky) */
+/* Hero Section */
 .hero {
   position: sticky;
   top: 0;
   height: 100vh;
   width: 100%;
-  background-color: var(--bg-dark);
+  background-color: var(--bg-burgundy);
   color: var(--text-light);
   overflow: hidden;
   display: flex;
@@ -66,27 +66,27 @@ body {
   padding: 0 6%;
 }
 
-/* Spotlight Effect Layer */
+/* Spotlight Effect */
 .hero-spotlight {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 6;
   background: radial-gradient(
-    circle 280px at var(--mx, -50%) var(--my, -50%),
-    rgba(255, 255, 255, 0.45) 0%,
-    rgba(255, 255, 255, 0.05) 50%,
-    transparent 75%
+    circle 320px at var(--mx, -50%) var(--my, -50%),
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 255, 255, 0.05) 55%,
+    transparent 80%
   );
   transition: background 0.15s ease-out;
 }
 
-/* Base dark cover over the hero to hide images in the dark */
+/* Dark Cover to keep image hidden until light hits */
 .hero::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at center, rgba(0, 0, 0, 0.4) 0%, rgba(18, 16, 18, 0.98) 85%);
+  background: radial-gradient(circle at center, rgba(0, 0, 0, 0.2) 0%, rgba(58, 12, 22, 0.95) 85%);
   z-index: 5;
   pointer-events: none;
 }
@@ -100,7 +100,7 @@ body {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  filter: brightness(20%) contrast(150%); /* إظلام الرسم */
+  filter: brightness(20%) contrast(150%);
 }
 
 .statue-drawing-img {
@@ -108,7 +108,6 @@ body {
   width: auto;
   opacity: 0.7;
   mix-blend-mode: screen;
-  transform: translateX(15%);
   user-select: none;
 }
 
@@ -116,10 +115,10 @@ body {
 .hero-fg-statue {
   position: absolute;
   bottom: 0;
-  left: 8%;
+  left: 14%; /* إزاحة لليمين عشان ما يتقص من اليسار */
   z-index: 2;
   pointer-events: none;
-  filter: brightness(15%) contrast(180%); /* إظلام التمثال */
+  filter: brightness(15%) contrast(180%);
 }
 
 .statue-img {
@@ -127,6 +126,7 @@ body {
   width: auto;
 }
 
+/* Content Area */
 .hero-content {
   position: relative;
   z-index: 7;
@@ -157,6 +157,7 @@ body {
   margin-bottom: 2rem;
 }
 
+/* Custom Liquid Fill Buttons */
 .hero-buttons {
   display: flex;
   gap: 1.5rem;
@@ -164,22 +165,42 @@ body {
 }
 
 .hero-btn {
-  padding: 0.8rem 1.8rem;
+  padding: 0.9rem 2rem;
   border-radius: 999px;
   text-decoration: none;
   font-weight: 600;
   font-size: 0.9rem;
   transition: all 0.3s ease;
+  cursor: pointer;
 }
 
 .hero-btn.primary {
+  position: relative;
+  background: transparent;
+  color: var(--text-light);
+  border: 1px solid var(--text-light);
+  overflow: hidden;
+  z-index: 1;
+}
+
+.hero-btn.primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -101%;
+  width: 100%;
+  height: 100%;
   background-color: var(--text-light);
-  color: var(--bg-dark);
+  transition: left 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: -1;
+}
+
+.hero-btn.primary:hover::before {
+  left: 0;
 }
 
 .hero-btn.primary:hover {
-  background-color: #fff;
-  transform: translateY(-2px);
+  color: var(--bg-dark); /* الأسود وقت التعبئة */
 }
 
 .hero-btn.secondary {
@@ -192,6 +213,7 @@ body {
   color: var(--bg-dark);
 }
 
+/* Large Bottom Left Title */
 .hero-bottom-left {
   position: absolute;
   bottom: 2rem;
@@ -209,7 +231,7 @@ body {
   opacity: 0.9;
 }
 
-/* Sliding Layers */
+/* Content Layers below */
 .content-layer {
   position: relative;
   z-index: 10;
@@ -222,7 +244,7 @@ body {
 .section-kicker {
   font-size: 0.8rem;
   letter-spacing: 0.1em;
-  color: #8a152e;
+  color: var(--bg-burgundy);
   font-weight: 600;
   display: block;
   margin-bottom: 1rem;
@@ -238,5 +260,4 @@ body {
   max-width: 600px;
   line-height: 1.8;
   font-size: 1.1rem;
-  margin-bottom: 1.5rem;
 }
