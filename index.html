@@ -10,32 +10,37 @@
 
     <!-- Hero Section -->
     <section id="home">
-        <div class="hero-art-container">
-            <img src="images/statue drawing.png" alt="Statue Drawing" class="statue-drawing">
-            <img src="images/statue.png" alt="Statue" class="statue-foreground">
-        </div>
         <div class="hero-content">
             <h1 class="hero-title">MAYYAR</h1>
+            <p class="hero-subtitle">Visual Storytelling & Branding</p>
             <button class="cta-button" onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})">EXPLORE WORK</button>
+        </div>
+
+        <!-- Layered Statues -->
+        <div class="hero-art-container">
+            <img src="images/statue%20drawing.png" alt="Statue Drawing" class="statue-drawing">
+            <img src="images/statue.png" alt="Statue" class="statue-foreground">
         </div>
     </section>
 
     <!-- Integrated About Me & Map Section -->
     <section id="about">
         <canvas id="egypt-map-canvas"></canvas>
+        
         <div class="about-content">
             <div class="about-left"></div>
             <div class="about-right">
-                <div>
+                <div class="bio-card">
                     <h2 class="about-heading">ABOUT ME</h2>
-                    <p class="bio-text">I'm <span class="bio-highlight">Mayyar</span>, a graphic design student with a growing interest in <span class="bio-highlight">branding, visual identity</span>, and digital experiences.</p>
+                    <p class="bio-text">I'm <span class="bio-highlight">Mayyar</span>, a graphic design student focusing on branding, digital experiences, and visual storytelling.</p>
                 </div>
-                <div class="bio-text">
-                    I enjoy exploring ideas, experimenting with different visual directions and turning concepts into thoughtful designs.<br><br>
-                    For me, design is more than making something look good. It's about creating something that communicates, connects and leaves an impression.
+                
+                <div class="bio-text-secondary">
+                    Interested in Branding & Art Direction, UI/UX, and currently exploring and creating — a curious mind always collecting ideas.
                 </div>
-                <div>
-                    <img src="images/my picture.png" alt="Mayyar" class="profile-image">
+
+                <div class="profile-container">
+                    <img src="images/my%20picture.png" alt="Mayyar" class="profile-image">
                 </div>
             </div>
         </div>

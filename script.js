@@ -1,9 +1,9 @@
-// Particle Map Animation Logic
+// Particle Map Animation
 const canvas = document.getElementById('egypt-map-canvas');
 const ctx = canvas.getContext('2d');
 
 let particles = [];
-const numParticles = 700;
+const numParticles = 600;
 
 function initCanvas() {
     canvas.width = window.innerWidth;
@@ -22,10 +22,12 @@ class Particle {
         this.x = Math.random() * canvas.width;
         this.y = Math.random() * canvas.height;
         this.size = Math.random() * 2 + 1;
-        this.speedX = Math.random() * 0.4 - 0.2;
-        this.speedY = Math.random() * 0.4 - 0.2;
-        this.color = '#8A152E'; // Dark Plum Red
-        this.alpha = Math.random() * 0.6 + 0.2;
+        this.baseSpeedX = Math.random() * 0.4 - 0.2;
+        this.baseSpeedY = Math.random() * 0.4 - 0.2;
+        this.speedX = this.baseSpeedX;
+        this.speedY = this.baseSpeedY;
+        this.color = '#8A152E'; // Plum Red
+        this.alpha = Math.random() * 0.5 + 0.2;
     }
 
     update() {
@@ -51,10 +53,13 @@ for (let i = 0; i < numParticles; i++) {
 
 function animate() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    
+
     // Subtle geographic glow
-    const gradient = ctx.createRadialGradient(canvas.width*0.35, canvas.height*0.5, 100, canvas.width*0.35, canvas.height*0.5, 400);
-    gradient.addColorStop(0, 'rgba(138, 21, 46, 0.25)');
+    const gradient = ctx.createRadialGradient(
+        canvas.width * 0.3, canvas.height * 0.5, 50,
+        canvas.width * 0.3, canvas.height * 0.5, 300
+    );
+    gradient.addColorStop(0, 'rgba(138, 21, 46, 0.3)');
     gradient.addColorStop(1, 'transparent');
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
