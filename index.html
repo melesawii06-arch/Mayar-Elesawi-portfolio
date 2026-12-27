@@ -8,41 +8,30 @@
 </head>
 <body>
 
-    <!-- Hero Section -->
-    <section id="home">
-        <div class="hero-content">
+    <section id="hero">
+        <div class="content">
             <h1 class="hero-title">MAYYAR</h1>
             <p class="hero-subtitle">Visual Storytelling & Branding</p>
-            <button class="cta-button" onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})">EXPLORE WORK</button>
-        </div>
-
-        <!-- Layered Statues -->
-        <div class="hero-art-container">
-            <img src="images/statue%20drawing.png" alt="Statue Drawing" class="statue-drawing">
-            <img src="images/statue.png" alt="Statue" class="statue-foreground">
-        </div>
-    </section>
-
-    <!-- Integrated About Me & Map Section -->
-    <section id="about">
-        <canvas id="egypt-map-canvas"></canvas>
-        
-        <div class="about-content">
-            <div class="about-left"></div>
-            <div class="about-right">
-                <div class="bio-card">
-                    <h2 class="about-heading">ABOUT ME</h2>
-                    <p class="bio-text">I'm <span class="bio-highlight">Mayyar</span>, a graphic design student focusing on branding, digital experiences, and visual storytelling.</p>
-                </div>
-                
-                <div class="bio-text-secondary">
-                    Interested in Branding & Art Direction, UI/UX, and currently exploring and creating — a curious mind always collecting ideas.
-                </div>
-
-                <div class="profile-container">
-                    <img src="images/my%20picture.png" alt="Mayyar" class="profile-image">
-                </div>
+            
+            <!-- الأزرار بالتأثير المطلوب -->
+            <div class="button-group">
+                <a href="#work" class="btn btn-explore">
+                    <span class="btn-text">EXPLORE WORK</span>
+                    <span class="btn-circle"></span>
+                </a>
             </div>
+        </div>
+
+        <!-- الطبقات والإضاءة -->
+        <div class="visual-container">
+            <!-- الرسمة الخلفية -->
+            <img src="statue-drawing.png" alt="Statue Line Art" class="layer-drawing">
+            
+            <!-- التمثال الأساسي -->
+            <img src="statue.png" alt="Statue" class="layer-statue">
+            
+            <!-- طبقة الإضاءة التفاعلية -->
+            <div class="spotlight"></div>
         </div>
     </section>
 
