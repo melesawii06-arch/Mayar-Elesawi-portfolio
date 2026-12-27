@@ -27,42 +27,230 @@ body, html {
     transform: translate(-50%, -50%);
     z-index: 2;
     mix-blend-mode: screen;
-}<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mayyar - Portfolio</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <section id="hero" class="hero">
-    <!-- Spotlight overlay -->
-    <div class="hero-spotlight"></div>
+}:root {
+  --bg-crimson: #8a152e;
+  --bg-layer: #fcfaf8; /* لون الطبقة اللي فوق */
+  --text-light: #f6f3f1;
+  --text-dark: #1a1818;
+}
 
-    <!-- Background Line Art Layer -->
-    <div class="hero-bg-drawing" aria-hidden="true">
-      <img src="images/statue-drawing.png" alt="" class="statue-drawing-img" />
-    </div>
+html {
+  scroll-behavior: smooth;
+  margin: 0;
+  padding: 0;
+}
 
-    <!-- Foreground Statue Layer -->
-    <div class="hero-fg-statue">
-      <img src="images/statue.png" alt="Classic Statue Bust" class="statue-img" />
-    </div>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-crimson);
+  color: var(--text-dark);
+}
 
-    <!-- Content Container -->
-    <div class="hero-text">
-      <p class="hero-kicker">Graphic Design Portfolio</p>
-      <h2 class="hero-tagline">Ideas, visuals & everything in between.</h2>
-      <a href="#work" class="hero-cta">Explore my work &rarr;</a>
-    </div>
+/* Navigation */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 2rem 6%;
+  z-index: 100;
+  display: flex;
+  justify-content: flex-end;
+}
 
-    <!-- Bottom Left Title -->
-    <div class="hero-bottom-left">
-      <h1 class="hero-name">MAYYAR</h1>
-    </div>
-  </section>
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+}
 
-  <script src="script.js"></script>
-</body>
-</html>
+.nav-link {
+  color: var(--text-light);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.nav-link:hover {
+  opacity: 1;
+}
+
+/* Hero Section (Sticky) */
+.hero {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  background-color: var(--bg-crimson);
+  color: var(--text-light);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  z-index: 1;
+  padding: 0 6%;
+}
+
+.hero-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  background: radial-gradient(
+    circle 350px at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255.
+    rgba(0, 0, 0, 0.45) 80%
+  );
+  mix-blend-mode: soft-light;
+}
+
+.hero-bg-drawing {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.statue-drawing-img {
+  height: 95vh;
+  width: auto;
+  opacity: 0.4;
+  mix-blend-mode: screen;
+  transform: translateX(15%);
+  user-select: none;
+}
+
+.hero-fg-statue {
+  position: absolute;
+  bottom: 0;
+  left: 8%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.statue-img {
+  height: 95vh;
+  width: auto;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
+}
+
+.hero-content {
+  position: relative;
+  z-index: 4;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: 10%;
+}
+
+.hero-greeting {
+  letter-spacing: 0.1em;
+  font-size: 0.8rem;
+  opacity: 0.8;
+  margin-bottom: 1rem;
+}
+
+.hero-tagline {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.1;
+  font-weight: 600;
+  margin: 0 0 1.5rem 0;
+}
+
+.hero-subtext {
+  font-size: 1rem;
+  line-height: 1.6;
+  opacity: 0.9;
+  margin-bottom: 2rem;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.hero-btn {
+  padding: 0.8rem 1.8rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.hero-btn.primary {
+  background-color: var(--text-light);
+  color: var(--bg-crimson);
+}
+
+.hero-btn.primary:hover {
+  background-color: #fff;
+  transform: translateY(-2px);
+}
+
+.hero-btn.secondary {
+  border: 1px solid var(--text-light);
+  color: var(--text-light);
+}
+
+.hero-btn.secondary:hover {
+  background-color: var(--text-light);
+  color: var(--bg-crimson);
+}
+
+.hero-bottom-left {
+  position: absolute;
+  bottom: 2rem;
+  left: 6%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hero-name {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(4rem, 12vw, 9rem);
+  line-height: 0.8;
+  color: var(--text-light);
+  opacity: 0.9;
+}
+
+/* Sliding Layers */
+.content-layer {
+  position: relative;
+  z-index: 10;
+  background-color: var(--bg-layer);
+  min-height: 100vh;
+  padding: 8rem 10% 4rem;
+  box-shadow: 0 -20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.section-kicker {
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--bg-crimson);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  margin: 0 0 2rem 0;
+}
+
+.section-body {
+  max-width: 600px;
+  line-height: 1.8;
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+}

@@ -7,12 +7,17 @@ window.addEventListener('mousemove', (e) => {
   const y = window.scrollY;
   const statue = document.querySelector(".statue-img");
   const drawing = document.querySelector(".statue-drawing-img");
+  const heroName = document.querySelector(".hero-name");
 
   if (statue) {
-    statue.style.transform = `translateY(${y * 0.08}px)`;
+    statue.style.transform = `translateY(${y * 0.05}px)`;
   }
   if (drawing) {
-    drawing.style.transform = `translateX(10%) translateY(${y * 0.15}px)`;
+    drawing.style.transform = `translateX(15%) translateY(${y * 0.1}px)`;
+  }
+  if (heroName) {
+    // يجعل الاسم يتلاشى تدريجياً أثناء التمرير للأعلى
+    heroName.style.opacity = Math.max(0, 1 - y / 400);
   }
 });
 
