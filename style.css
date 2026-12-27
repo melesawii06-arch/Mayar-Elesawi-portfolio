@@ -328,7 +328,7 @@ body {
         width: 100%;
     }
 }:root {
-    --bg-plum: #5c1d24;
+    --bg-plum: #2d0e11;
     --cream: #f7f3ee;
     --text-dark: #2a2a2a;
 }
@@ -482,4 +482,8 @@ body {
     cursor: pointer;
     border: none;
     background: none;
+}/* Set hero text to off-white cream */
+.hero-title,
+.work-intro h1 {
+    color: var(--cream) !important;
 }

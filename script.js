@@ -165,4 +165,48 @@ function closeProject() {
     document.getElementById('projectModal').classList.remove('active');
     const activeVideo = document.querySelector('#modalBody video');
     if (activeVideo) activeVideo.pause();
+}// Ambient melody for About section
+function playAboutMelody() {
+    try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+
+        const ctx = new AudioContext();
+        // Soft harmonic chord frequencies (C E G C)
+        const notes = [261.63, 329.63, 392.00, 523.25];
+
+        notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+
+            osc.frequency.value = freq;
+            osc.type = 'sine';
+
+            gain.gain.setValueAtTime(0.05, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 2.5);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+
+            osc.start(ctx.currentTime + idx * 0.4);
+            osc.stop(ctx.currentTime + idx * 0.4 + 2.5);
+        });
+    } catch (e) {
+        console.log("Audio not allowed yet");
+    }
+}
+
+// Trigger on About section scroll
+const aboutSection = document.getElementById('about');
+if (aboutSection) {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                playAboutMelody();
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.3 });
+
+    observer.observe(aboutSection);
 }
